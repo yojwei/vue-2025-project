@@ -73,7 +73,7 @@ const carts = ref([])
 const notificationState = reactive({
   message: ' ',
   isShow: false,
-  type: 'success', // 'success', 'error', 'info' (可擴展更多類型)
+  type: 'success', // 'success', 'error', 'warning' (可擴展更多類型)
 })
 
 const showNotification = (message, type) => {
@@ -103,9 +103,9 @@ const removeFromCart = (product) => {
   const index = carts.value.findIndex((item) => item.id === product.id);
   if (index !== -1) {
     carts.value.splice(index, 1);
-    showNotification(`${product.name} 已從購物車移除`, 'info');
+    showNotification(`${product.name} 已從購物車移除`, 'error');
   } else {
-    showNotification(`${product.name} 不在購物車中`, 'error');
+    showNotification(`${product.name} 不在購物車中`, 'warning');
   }
 };
 </script>
