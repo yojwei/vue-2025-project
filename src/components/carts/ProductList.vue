@@ -1,4 +1,6 @@
 <script setup>
+import { inject } from 'vue'
+
 const props = defineProps({
   products: {
     type: Array,
@@ -10,9 +12,6 @@ const emit = defineEmits(['add-to-cart'])
 
 const handleAddToCart = (product) => {
   emit('add-to-cart', product);
-
-  // 顯示通知
-  showNotification(`${product.name} 已加入購物車`, 'success');
 };
 </script>
 
