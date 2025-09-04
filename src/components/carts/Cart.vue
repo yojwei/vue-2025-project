@@ -8,6 +8,10 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['remove-from-cart'])
+
+const handleRemoveFromCart = (product) => {
+  emit('remove-from-cart', product);
+};
 </script>
 
 <template>
@@ -22,7 +26,7 @@ const emit = defineEmits(['remove-from-cart'])
         </div>
         <div>
           <span class="text-muted">${{ cart.price }}</span>
-          <button class="btn btn-sm btn-outline-danger ms-2"> 移除 </button>
+          <button class="btn btn-sm btn-outline-danger ms-2" @click="handleRemoveFromCart(cart)"> 移除 </button>
         </div>
       </li>
     </ul>
