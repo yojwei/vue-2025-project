@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, reactive, provide } from 'vue';
 import ProductList from '@/components/carts/ProductList.vue';
 import Cart from '@/components/carts/Cart.vue';
 import Notification from '@/components/carts/Notification.vue';
@@ -69,6 +69,25 @@ const products = ref([
 ])
 
 const carts = ref([])
+
+const notificationState = reactive({
+  message: ' ',
+  isShow: false,
+  type: 'success', // 'success', 'error', 'info' (可擴展更多類型)
+})
+
+const showNotification = (message, type) => {
+  notificationState.message = message
+  notificationState.isShow = true
+  notificationState.type = type
+
+  setTimeout(() => {
+    notificationState.isShow = false
+  }, 2000)
+}
+
+provide('notificationState', notificationState)
+provide('showNotification', showNotification)
 
 </script>
 
