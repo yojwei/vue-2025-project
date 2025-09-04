@@ -78,7 +78,7 @@ const carts = ref([])
       <!-- 商品列表區 -->
       <ProductList :products="products" />
       <!-- 購物車區 -->
-      <Cart />
+      <Cart :carts="carts" />
     </div>
   </div>
 

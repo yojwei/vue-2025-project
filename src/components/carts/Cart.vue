@@ -1,0 +1,30 @@
+<script setup>
+const props = defineProps({
+  carts: {
+    type: Array,
+    required: false,
+    default: () => [],
+  },
+});
+</script>
+
+<template>
+  <div class="col-md-4">
+    <h2 class="mb-3">購物車</h2>
+    <div v-if="props.carts.length === 0" class="text-muted">購物車是空的</div>
+    <ul class="list-group mb-3" v-for="cart in props.carts" :key="cart.id">
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="my-0">{{ cart.name }}</h6>
+          <small class="text-muted">數量：{{ cart.quantity }}</small>
+        </div>
+        <div>
+          <span class="text-muted">${{ cart.price }}</span>
+          <button class="btn btn-sm btn-outline-danger ms-2"> 移除 </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<style scoped></style>
