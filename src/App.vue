@@ -19,10 +19,10 @@ import { RouterLink, RouterView } from 'vue-router'
 
 <style scoped>
 .content {
-  margin-top: 100px;
   margin: 0 auto;
   width: 100%;
   /* 為固定導航欄預留空間 */
+  margin-top: 100px;
 }
 
 header {
