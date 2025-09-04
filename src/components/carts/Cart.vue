@@ -1,4 +1,6 @@
 <script setup>
+import { computed } from 'vue';
+
 const props = defineProps({
   carts: {
     type: Array,
@@ -12,6 +14,11 @@ const emit = defineEmits(['remove-from-cart'])
 const handleRemoveFromCart = (product) => {
   emit('remove-from-cart', product);
 };
+
+const totalPrice = computed(() => {
+  return props.carts.reduce((total, item) => total + item.price * item.quantity, 0);
+});
+
 </script>
 
 <template>
@@ -30,6 +37,7 @@ const handleRemoveFromCart = (product) => {
         </div>
       </li>
     </ul>
+    <h5 v-if="props.carts.length > 0">總金額：{{ totalPrice }}</h5>
   </div>
 </template>
 
