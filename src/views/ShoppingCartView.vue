@@ -89,15 +89,34 @@ const showNotification = (message, type) => {
 provide('notificationState', notificationState)
 provide('showNotification', showNotification)
 
+const addToCart = (product) => {
+  const existingCartItem = carts.value.find((item) => item.id === product.id);
+  if (existingCartItem) {
+    existingCartItem.quantity += 1;
+  } else {
+    carts.value.push({ ...product, quantity: 1 });
+  }
+  showNotification(`${product.name} 已加入購物車`, 'success');
+};
+
+const removeFromCart = (product) => {
+  const index = carts.value.findIndex((item) => item.id === product.id);
+  if (index !== -1) {
+    carts.value.splice(index, 1);
+    showNotification(`${product.name} 已從購物車移除`, 'info');
+  } else {
+    showNotification(`${product.name} 不在購物車中`, 'error');
+  }
+};
 </script>
 
 <template>
   <div class="container">
     <div class="row">
       <!-- 商品列表區 -->
-      <ProductList :products="products" />
+      <ProductList :products="products" @add-to-cart="addToCart" />
       <!-- 購物車區 -->
-      <Cart :carts="carts" />
+      <Cart :carts="carts" @remove-from-cart="removeFromCart" />
     </div>
   </div>
 

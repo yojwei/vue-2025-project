@@ -6,6 +6,8 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const emit = defineEmits(['remove-from-cart'])
 </script>
 
 <template>
